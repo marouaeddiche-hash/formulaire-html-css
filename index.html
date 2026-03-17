@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+       <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+         <h1>Formulaire d'inscription</h1>
+    </header>
+   <form method="post" action="traitement.php">
+    <fieldset>
+        <legend>Informations personnelles</legend>
+        <label for="name">entrer votre nom:</label>
+        <input type="text" id="name" name="nom" autocomplete="on" required><br><br>
+        <label for="prenom">entrer votre prenom:</label>
+        <input type="text" id="prenom" name="prenom" autocomplete="on" required><br><br>
+        <label for="email">entrer votre mail:</label>
+        <input type="email" id="email" name="email" autocomplete="on"required><br><br>
+        <label for="tel">entrer votre numero:</label>
+        <input type="tel" id="tel" name="numero" autocomplete="on"  pattern="0[0-9]{9}"
+       title="10 chiffres commençant par 0 ex: 0612345678" required>
+        <label for="date">entrer votre date de naissance:</label>
+    <input type="date" id="date" name="date de naissance" max="2007-03-17"
+       title="Vous devez avoir au moins 18 ans" required>
+    </fieldset>
+    <fieldset>
+        <legend> Sécurité</legend>
+        <label for="code">entrer votre mot de passe:</label>
+        <input type="password" id="code" name="mot de passe" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Minimum 8 caractères, 1 majuscule et 1 chiffre" required autocomplete="on"><br><br>
+        <label for="conf-code">confirmer votre mot de passe:</label>
+        <input type="password" id="conf-code" name=" confirmation du mot de passe" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Doit être identique au mot de passe" required autocomplete="on">
+    </fieldset>
+    <fieldset>
+        <legend>Profil</legend>
+        <label>pays:</label>
+        <input list="pays" placeholder="Tapez votre pays...">
+<datalist id="pays">
+  <option value="Maroc">
+  <option value="France">
+  <option value="Algérie">
+    <option value="Canada">
+        <option value="Espagne"></option>
+    </option>
+</datalist><br>
+Homme ou Femme?<br>
+<input type="radio" id="homme" name="sexe" value="homme">
+<label for="homme">un homme </label><br>
+<input type="radio" id="femme" name="sexe" value="femme">
+<label for="femme">une femme </label><br>
+  <legend>Centres d'intérêt</legend>
+
+  <input type="checkbox" id="sport" name="interets" value="sport">
+  <label for="sport">Sport</label>
+
+  <input type="checkbox" id="musique" name="interets" value="musique">
+  <label for="musique">Musique</label>
+
+  <input type="checkbox" id="lecture" name="interets" value="lecture">
+  <label for="lecture">Lecture</label>
+
+  <input type="checkbox" id="voyage" name="interets" value="voyage">
+  <label for="voyage">Voyage</label>
+
+  <input type="checkbox" id="cinema" name="interets" value="cinema">
+  <label for="cinema">Cinéma</label>
+
+  <input type="checkbox" id="informatique" name="interets" value="informatique">
+  <label for="informatique">Informatique</label><br>
+<label for="bio">Biographie:</label>
+<textarea id="bio" name="biographie" maxlength="200" required></textarea>
+<input type="file" 
+       id="photo" 
+       name="photo"
+       accept=".jpg, .jpeg, .png"
+       required>
+
+    </fieldset>
+    <fieldset>
+  <legend>Conditions</legend>
+
+  <input type="checkbox" 
+         id="cgu" 
+         name="cgu" 
+         required>
+  <label for="cgu">J'accepte les Conditions Générales d'Utilisation</label>
+
+</fieldset>
+<br>
+<button type="submit">S'inscrire</button>
+   </form>
+
+</body>
+</html>
